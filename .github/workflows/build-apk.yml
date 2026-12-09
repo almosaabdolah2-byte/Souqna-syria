@@ -1,4 +1,4 @@
-name: Build Souqna Android APK
+name: Build Souqna Android APK and AAB
 on:
   push:
     branches: [ main ]
@@ -22,8 +22,12 @@ jobs:
       - run: flutter pub get
       - name: Build release APK
         run: flutter build apk --release
+      - name: Build release Android App Bundle
+        run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
-          name: souqna-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: souqna-android-builds
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
